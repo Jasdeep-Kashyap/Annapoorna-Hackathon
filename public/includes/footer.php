@@ -11,6 +11,8 @@
                     <div class="link-group">
                         <h4>Platform</h4>
                         <a href="<?= BASE_URL ?>/index.php">Impact Dashboard</a>
+                        <a href="<?= BASE_URL ?>/showcase.php">Project Showcase</a>
+                        <a href="<?= BASE_URL ?>/sandbox.php">Interactive Sandbox</a>
                         <a href="<?= BASE_URL ?>/auth.php">Join Platform</a>
                     </div>
                     <div class="link-group">

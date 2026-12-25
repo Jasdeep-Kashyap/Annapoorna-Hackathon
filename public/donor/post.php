@@ -21,8 +21,8 @@ include '../includes/header.php';
 
         <form id="postForm">
             <div class="form-group">
-                <label class="form-label">Food Category</label>
-                <select name="category_id" class="form-control" required>
+                <label class="form-label" for="categoryId">Food Category</label>
+                <select name="category_id" id="categoryId" class="form-control" required>
                     <option value="">Select a category...</option>
                     <?php foreach ($categories as $c): ?>
                         <option value="<?= $c['id'] ?>"><?= htmlspecialchars($c['name']) ?></option>
@@ -31,20 +31,20 @@ include '../includes/header.php';
             </div>
 
             <div class="form-group">
-                <label class="form-label">Portions Available</label>
-                <input type="number" name="portions_posted" class="form-control" min="1" required>
+                <label class="form-label" for="portionsPosted">Portions Available</label>
+                <input type="number" name="portions_posted" id="portionsPosted" class="form-control" min="1" required>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Time Prepared / Cooked At</label>
+                <label class="form-label" for="cookedAtInput">Time Prepared / Cooked At</label>
                 <input type="datetime-local" name="cooked_at" id="cookedAtInput" class="form-control" required>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Pickup Location</label>
+                <label class="form-label" for="lat">Pickup Location</label>
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-                    <input type="number" step="any" name="lat" id="lat" class="form-control" placeholder="Latitude" required>
-                    <input type="number" step="any" name="lng" id="lng" class="form-control" placeholder="Longitude" required>
+                    <input type="number" step="any" name="lat" id="lat" class="form-control" placeholder="Latitude" aria-label="Latitude" required>
+                    <input type="number" step="any" name="lng" id="lng" class="form-control" placeholder="Longitude" aria-label="Longitude" required>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" onclick="getLocation()">Capture Current Location</button>
             </div>

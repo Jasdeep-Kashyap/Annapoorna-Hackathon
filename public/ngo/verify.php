@@ -51,9 +51,9 @@ include '../includes/header.php';
                 <input type="hidden" name="claim_id" value="<?= $claim['id'] ?>">
                 
                 <div class="form-group" style="background: var(--clr-bg); padding: var(--space-4); border-radius: var(--radius-md);">
-                    <label class="form-label" style="font-size: 1rem;">Donor OTP</label>
+                    <label class="form-label" for="otpInput" style="font-size: 1rem;">Donor OTP</label>
                     <p style="font-size: 0.875rem; color: var(--clr-text-muted); margin-bottom: var(--space-2);">Ask the donor for their 4-digit code.</p>
-                    <input type="text" name="otp" class="form-control" placeholder="0000" maxlength="4" style="font-size: 2rem; letter-spacing: 0.5em; text-align: center; font-weight: bold;" required>
+                    <input type="text" id="otpInput" name="otp" class="form-control" placeholder="0000" maxlength="4" autocomplete="one-time-code" style="font-size: 2rem; letter-spacing: 0.5em; text-align: center; font-weight: bold;" required>
                 </div>
 
                 <div class="form-group">
@@ -76,13 +76,13 @@ include '../includes/header.php';
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Actual Portions Received</label>
-                    <input type="number" name="portions_verified" class="form-control" value="<?= $claim['portions_posted'] ?>" min="1" required>
+                    <label class="form-label" for="portionsVerified">Actual Portions Received</label>
+                    <input type="number" id="portionsVerified" name="portions_verified" class="form-control" value="<?= $claim['portions_posted'] ?>" min="1" required>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Verification Photo</label>
-                    <input type="file" name="photo" class="form-control" accept="image/*" capture="environment" required>
+                    <label class="form-label" for="verificationPhoto">Verification Photo</label>
+                    <input type="file" id="verificationPhoto" name="photo" class="form-control" accept="image/*" capture="environment" required>
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Verify & Accept Transfer</button>

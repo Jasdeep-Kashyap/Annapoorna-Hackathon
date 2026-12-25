@@ -18,7 +18,7 @@ $userRole = $isLoggedIn ? $_SESSION['role'] : null;
     <title>Annapoorna — Food Waste Redistribution</title>
     <meta name="description" content="Connecting food donors with NGOs for surplus food redistribution.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
     <!-- Leaflet CSS for maps -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <!-- Expose BASE_URL to all JavaScript on the page -->
@@ -41,6 +41,8 @@ $userRole = $isLoggedIn ? $_SESSION['role'] : null;
                         <a href="<?= BASE_URL ?>/ngo/feed.php">Feed</a>
                     <?php elseif ($userRole === 'recycler'): ?>
                         <a href="<?= BASE_URL ?>/recycling/index.php">Bio-Waste Exchange</a>
+                    <?php elseif ($userRole === 'admin'): ?>
+                        <a href="<?= BASE_URL ?>/admin/dashboard.php">Admin</a>
                     <?php endif; ?>
                     
                     <div class="user-menu">
@@ -49,6 +51,8 @@ $userRole = $isLoggedIn ? $_SESSION['role'] : null;
                     </div>
                 <?php else: ?>
                     <a href="<?= BASE_URL ?>/index.php">Impact</a>
+                    <a href="<?= BASE_URL ?>/showcase.php">Showcase</a>
+                    <a href="<?= BASE_URL ?>/sandbox.php">Sandbox</a>
                     <a href="<?= BASE_URL ?>/auth.php" class="btn btn-primary btn-sm">Login / Register</a>
                 <?php endif; ?>
             </nav>

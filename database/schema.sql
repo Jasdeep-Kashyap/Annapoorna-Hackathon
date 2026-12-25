@@ -75,7 +75,7 @@ CREATE TABLE `claims` (
   `completed_at` TIMESTAMP NULL,
   `bulk_weight_kg` DECIMAL(6,2) NULL,
   `no_show_reported` BOOLEAN DEFAULT FALSE,
-  UNIQUE `unique_listing_claim` (`listing_id`),
+  INDEX `idx_listing_id` (`listing_id`),
   FOREIGN KEY (`listing_id`) REFERENCES `listings`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`claimant_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 );

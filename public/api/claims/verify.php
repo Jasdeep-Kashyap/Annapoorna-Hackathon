@@ -25,22 +25,24 @@ if (!$checklist_odor_ok || !$checklist_visual_ok || !$checklist_storage_ok) {
     sendJsonResponse(false, null, 'checklist_failed', 422);
 }
 
-// Handle Photo Upload
-$photo_path = null;
-if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-    $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION));
-    if (!in_array($ext, ['png', 'jpg', 'jpeg'])) {
-        sendJsonResponse(false, null, 'invalid_photo_type', 422);
-    }
-    
-    $uploadDir = __DIR__ . '/../../uploads/verification/';
-    if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
-    
-    $fileName = uniqid('verify_') . '.' . $ext;
-    if (move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . $fileName)) {
-        $photo_path = BASE_URL . '/uploads/verification/' . $fileName;
-    }
+// Handle Photo Upload (required per PRD §5.2 FR10)
+if (!isset($_FILES['photo']) || $_FILES['photo']['error'] !== UPLOAD_ERR_OK) {
+    sendJsonResponse(false, null, 'missing_verification_photo', 422);
 }
+
+$ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION));
+if (!in_array($ext, ['png', 'jpg', 'jpeg'])) {
+    sendJsonResponse(false, null, 'invalid_photo_type', 422);
+}
+
+$uploadDir = __DIR__ . '/../../uploads/verification/';
+if (!is_dir($uploadDir)) mkdir($uploadDir, 0755, true);
+
+$fileName = uniqid('verify_') . '.' . $ext;
+if (!move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . $fileName)) {
+    sendJsonResponse(false, null, 'photo_upload_failed', 500);
+}
+$photo_path = BASE_URL . '/uploads/verification/' . $fileName;
 
 $pdo = Database::getInstance();
 $user = getCurrentUser($pdo);

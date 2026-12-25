@@ -28,12 +28,12 @@ include 'includes/header.php';
         <!-- Login Form -->
         <form id="loginForm" class="auth-form">
             <div class="form-group">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" required>
+                <label class="form-label" for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" name="email" class="form-control" autocomplete="email" required>
             </div>
             <div class="form-group">
-                <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" required>
+                <label class="form-label" for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" class="form-control" autocomplete="current-password" required>
             </div>
             <button type="submit" class="btn btn-primary" style="width: 100%;">
                 <span class="btn-text">Log In</span>
@@ -43,7 +43,7 @@ include 'includes/header.php';
         <!-- Registration Form -->
         <form id="registerForm" class="auth-form hidden" enctype="multipart/form-data">
             <div class="form-group">
-                <label class="form-label">Role</label>
+                <label class="form-label" for="regRole">Role</label>
                 <select name="role" id="regRole" class="form-control" onchange="toggleRoleFields()" required>
                     <option value="donor">Donor (Hotel, Restaurant, Mess)</option>
                     <option value="ngo">NGO / Shelter</option>
@@ -51,33 +51,33 @@ include 'includes/header.php';
                 </select>
             </div>
             <div class="form-group">
-                <label class="form-label">Organization Name</label>
-                <input type="text" name="org_name" class="form-control" required>
+                <label class="form-label" for="regOrgName">Organization Name</label>
+                <input type="text" id="regOrgName" name="org_name" class="form-control" autocomplete="organization" required>
             </div>
             <div class="form-group">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" required>
+                <label class="form-label" for="regEmail">Email</label>
+                <input type="email" id="regEmail" name="email" class="form-control" autocomplete="email" required>
             </div>
             <div class="form-group">
-                <label class="form-label">Password (Min 8 chars)</label>
-                <input type="password" name="password" class="form-control" required minlength="8">
+                <label class="form-label" for="regPassword">Password (Min 8 chars)</label>
+                <input type="password" id="regPassword" name="password" class="form-control" autocomplete="new-password" required minlength="8">
             </div>
             <div class="form-group">
-                <label class="form-label">Phone Number</label>
-                <input type="text" name="phone" class="form-control" required>
+                <label class="form-label" for="regPhone">Phone Number</label>
+                <input type="tel" id="regPhone" name="phone" class="form-control" autocomplete="tel" required>
             </div>
             
             <div id="locationFields" class="form-group">
-                <label class="form-label">Location</label>
+                <label class="form-label" for="lat">Location</label>
                 <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-                    <input type="number" step="any" name="lat" id="lat" class="form-control" placeholder="Latitude" required>
-                    <input type="number" step="any" name="lng" id="lng" class="form-control" placeholder="Longitude" required>
+                    <input type="number" step="any" name="lat" id="lat" class="form-control" placeholder="Latitude" aria-label="Latitude" required>
+                    <input type="number" step="any" name="lng" id="lng" class="form-control" placeholder="Longitude" aria-label="Longitude" required>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" onclick="getLocation()">Use Current Location</button>
             </div>
 
             <div id="docField" class="form-group hidden">
-                <label class="form-label">Verification Document (PDF/JPG/PNG)</label>
+                <label class="form-label" for="verification_doc">Verification Document (PDF/JPG/PNG)</label>
                 <p style="font-size: 0.75rem; color: var(--clr-text-muted); margin-bottom: 5px;">Required for NGO and Recycler roles for admin approval.</p>
                 <input type="file" name="verification_doc" id="verification_doc" class="form-control" accept=".pdf,.png,.jpg,.jpeg">
             </div>

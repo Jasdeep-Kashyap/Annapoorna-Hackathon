@@ -16,7 +16,7 @@ include '../includes/header.php';
         </div>
     <?php endif; ?>
 
-    <div style="display: flex; flex-direction: column; md:flex-row; gap: var(--space-4);">
+    <div style="display: flex; flex-direction: column; gap: var(--space-4);">
         <!-- Feed Column -->
         <div style="flex: 1;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
@@ -41,6 +41,8 @@ include '../includes/header.php';
 let currentLat = null;
 let currentLng = null;
 const isVerified = <?= $user['approval_status'] === 'approved' ? 'true' : 'false' ?>;
+const fallbackLat = <?= $user['lat'] !== null ? floatval($user['lat']) : 'null' ?>;
+const fallbackLng = <?= $user['lng'] !== null ? floatval($user['lng']) : 'null' ?>;
 
 function initFeed() {
     if (navigator.geolocation) {
@@ -51,9 +53,19 @@ function initFeed() {
                 loadFeed();
             },
             (error) => {
-                document.getElementById('feedContainer').innerHTML = '<div class="alert alert-danger">Please allow location access to see nearby food.</div>';
+                if (fallbackLat !== null && fallbackLng !== null) {
+                    currentLat = fallbackLat;
+                    currentLng = fallbackLng;
+                    loadFeed();
+                } else {
+                    document.getElementById('feedContainer').innerHTML = '<div class="alert alert-danger">Please allow location access to see nearby food.</div>';
+                }
             }
         );
+    } else if (fallbackLat !== null && fallbackLng !== null) {
+        currentLat = fallbackLat;
+        currentLng = fallbackLng;
+        loadFeed();
     } else {
         document.getElementById('feedContainer').innerHTML = '<div class="alert alert-danger">Geolocation not supported.</div>';
     }

@@ -10,15 +10,19 @@ include 'includes/header.php';
 <div class="container fade-in">
     <!-- Hero Section -->
     <div style="text-align: center; padding: var(--space-12) 0 var(--space-8);">
-        <h1 style="font-size: 3.5rem; letter-spacing: -0.02em; margin-bottom: var(--space-4);">
+        <span class="role-badge role-ngo" style="display: inline-block; margin-bottom: var(--space-4); padding: 0.35rem 0.9rem;">Real-Time Surplus Redistribution</span>
+        <h1 style="font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.02em; margin-bottom: var(--space-4);">
             Zero Waste. <span style="color: var(--clr-primary);">Maximum Impact.</span>
         </h1>
         <p style="font-size: 1.25rem; color: var(--clr-text-muted); max-width: 600px; margin: 0 auto var(--space-6);">
             Annapoorna connects food donors with NGOs and recyclers in real-time. Join our mission to ensure no surplus food goes to landfill.
         </p>
         <?php if (!$isLoggedIn): ?>
-            <a href="auth.php" class="btn btn-primary btn-lg">Join the Platform</a>
-            <a href="#impact" class="btn btn-outline btn-lg" style="margin-left: var(--space-2);">View Live Impact</a>
+            <div class="hero-actions">
+                <a href="auth.php" class="btn btn-primary btn-lg">Join the Platform</a>
+                <a href="sandbox.php" class="btn btn-outline btn-lg">Try Live Sandbox</a>
+                <a href="#impact" class="btn btn-outline btn-lg">View Live Impact</a>
+            </div>
         <?php endif; ?>
     </div>
 
@@ -43,7 +47,7 @@ include 'includes/header.php';
     </div>
 
     <!-- Leaderboards -->
-    <div style="display: flex; flex-direction: column; md:flex-row; gap: var(--space-6); margin-top: var(--space-8);">
+    <div class="leaderboard-grid">
         
         <div class="card" style="flex: 1;">
             <h3 style="margin-bottom: var(--space-4);">Top Donors</h3>

@@ -1,24 +1,70 @@
-# Annapoorna — Food Waste Redistribution Platform
+# Annapoorna — Hyperlocal Food Rescue & Bio-Waste Exchange
 
-A web platform connecting food donors (hotels, restaurants, banquet halls, mess halls) with NGOs for surplus food redistribution, with an automatic fallback to industrial recycling (biogas/composting) for food that goes unclaimed past its safe window.
+**Annapoorna** is a real-time food redistribution platform that connects food donors (hotels, restaurants, banquet halls, and mess halls) with nearby verified NGOs before surplus food spoils—and automatically reroutes anything that passes its safe consumption window to biogas and composting recyclers so nothing ends up in a landfill.
 
-This repo contains the full spec package for this project. **Read these files in order before writing any code:**
+---
 
-1. `PRD.md` — what we're building and why. Roles, functional requirements, the listing lifecycle, non-functional constraints.
-2. `techstack.md` — the exact technologies, libraries, and patterns to use. Do not introduce a framework or dependency not listed here without flagging it first.
-3. `database-schema.md` — the MySQL schema. Treat table/column names here as canonical; don't invent new ones ad hoc.
-4. `api-endpoints.md` — the contract between frontend and backend. Every PHP endpoint's inputs/outputs are defined here.
-5. `file-structure.md` — where every file lives. Follow this layout so multi-session work stays consistent.
-6. `phases.md` — build order. Work phase by phase; don't jump ahead to later-phase features before earlier phases are functional.
+## Why Annapoorna?
 
-## Quick facts
-- **Stack:** HTML5, CSS3, vanilla JavaScript (frontend) + PHP + MySQL (backend). No frontend framework.
-- **Local run:** PHP's built-in server is sufficient for dev — `php -S localhost:8000` from the `/public` directory, with MySQL running separately (XAMPP/MAMP/Docker all work).
-- **Core mechanic:** every food listing moves through a state machine (`AVAILABLE → RESERVED → IN_TRANSIT → COMPLETED`, or `AVAILABLE → EXPIRED_SPOILED → RECYCLE_CLAIMED → RECYCLED`). This state machine is the spine of the whole app — see PRD.md §4.
-- **This is a hackathon build.** Favor working end-to-end over polished edge cases. `phases.md` is ordered so that a judge can see a live demo after every phase, not just the last one.
+Every day, commercial kitchens discard large quantities of safe, edible food simply because there is no fast, trustworthy, hyperlocal way to coordinate pickup within a narrow safety window. At the same time, food that genuinely spoils lacks a coordination layer to reach industrial composters or biogas hubs.
 
-## Non-goals for this build
-- No payment processing
-- No native mobile app (responsive web only)
-- No real-time websockets — polling is an accepted tradeoff (see `techstack.md`)
-- No production-grade auth (email verification, password reset flows) unless time allows — see `phases.md` Phase 6
+Annapoorna solves both problems with a **dual-stream lifecycle**:
+
+```text
+Edible Stream:
+  AVAILABLE ──(NGO claims)──► RESERVED ──(OTP + checklist + photo)──► IN_TRANSIT ──(drop-off)──► COMPLETED
+      │
+      └──(expiry window elapsed, unclaimed)──► EXPIRED_SPOILED
+
+Bio-Waste Stream:
+  EXPIRED_SPOILED ──(Recycler claims)──► RECYCLE_CLAIMED ──(bulk weight logged)──► RECYCLED
+```
+
+---
+
+## Key Features
+
+### For Food Donors
+- **Under-60-Second Posting:** Select from safety-vetted categories, enter portion count and prep time, and capture pickup coordinates.
+- **Server-Enforced Expiry:** Safe consumption windows are calculated server-side per food category—donors cannot manually extend them.
+- **Custody OTP:** Every listing generates a 4-digit OTP shown only to the donor for verified handoff.
+
+### For NGOs & Shelters
+- **Urgency-First Hyperlocal Feed:** Listings are filtered by Haversine distance (5 km default, auto-expanding to 10 km when unclaimed) and sorted by shortest time-to-expiry first.
+- **Atomic Claiming:** Conditional database updates guarantee first-claim-wins with zero double-booking.
+- **On-Site Verification:** Requires the donor's OTP, a 3-point safety checklist (odor, visual integrity, storage condition), a verification photo, and the actual received portion count.
+
+### For Recyclers (Biogas & Composting)
+- **Bio-Waste Exchange:** Unclaimed listings automatically transition to `EXPIRED_SPOILED` via check-on-read sweeps and appear in the recycling feed.
+- **Bulk Intake Logging:** Recyclers claim spoiled batches and log bulk weight in kg to close the zero-landfill loop.
+
+### Public Transparency & Admin Governance
+- **Verified Impact Dashboard:** Tracks **Meals Saved**, **Organic Waste Diverted (kg)**, and **CO₂e Offset (kg)** using only verified deliveries and completed recycling—backed by EPA WARM's conservative `0.45` kg CO₂e per kg diverted factor.
+- **Admin Approval Gate:** NGOs and recyclers must upload registration documents and be approved by an administrator before claiming listings.
+
+---
+
+## Explore the Platform
+
+- **Public Impact Dashboard:** `public/index.php` — live impact counters and Chart.js leaderboards.
+- **Project Showcase:** `public/showcase.php` — interactive presentation walking through the problem statement, dual-stream state machine, and role workflows.
+- **Interactive Sandbox:** `public/sandbox.php` — one-click demo data seeder, expiry sweep simulator, and 1-click role switcher to test Donor, NGO, Recycler, and Admin views immediately.
+
+---
+
+## Tech Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+), Leaflet.js, Chart.js (no build step or framework)
+- **Backend:** PHP 8+ with PDO prepared statements and session-based role auth
+- **Database:** MySQL 8+ / MariaDB with Haversine distance queries
+
+---
+
+## Local Setup
+
+1. **Database:** Import `database/schema.sql` into MySQL/MariaDB (creates the `Annapoorna` database, tables, safety-vetted `food_categories`, and default admin account `admin@annapoorna.org` / `admin123`).
+2. **Configuration:** Update `config/db.php` if your local MySQL host, credentials, or `BASE_URL` differ from the defaults.
+3. **Run:**
+   - **XAMPP / Apache:** Place the project under `htdocs` and open `http://localhost/img/Annapoorna/public/` (or your matching path).
+   - **PHP Built-in Server:** Run `php -S localhost:8000 -t public` from the project root and open `http://localhost:8000/`.
+4. **Quick Demo:** Visit `sandbox.php` and click **Seed Full Demo Scenario** to populate realistic listings across all lifecycle states.
